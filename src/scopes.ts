@@ -9,6 +9,7 @@ export const AVAILABLE_SCOPES = [
   "market:read",
   "strategy:read",
   "profile:read",
+  "analyses:read",
 ] as const
 
 export type Scope = (typeof AVAILABLE_SCOPES)[number]
@@ -19,6 +20,7 @@ export const DEFAULT_SCOPES: readonly Scope[] = [
   "wealth:read",
   "strategy:read",
   "profile:read",
+  "analyses:read",
 ]
 
 const KNOWN = new Set<string>(AVAILABLE_SCOPES)

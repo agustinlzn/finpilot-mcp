@@ -16,7 +16,7 @@ this CLI just handles the login.
 
 ## What your agent gets
 
-Eleven read-only tools:
+Twelve read-only tools:
 
 | Tool | Answers |
 | --- | --- |
@@ -30,6 +30,7 @@ Eleven read-only tools:
 | `get_closed_trades` | Realized P&L per exit, win rate, best and worst trades |
 | `get_goals` | Your net-worth goals and whether the recent pace gets there |
 | `get_investor_profile` | Your stated risk appetite, goals and preferences |
+| `search_analyses` | Searches your saved analyses by meaning and returns the passages, with report, date and section |
 | `explain_metric` | What a Finpilot number means and how it is computed |
 
 None of them can change your data.
@@ -47,13 +48,13 @@ npx @agustinlzn/finpilot-mcp logout     # delete the saved credential from this 
 
 | Flag | Default |
 | --- | --- |
-| `--scopes <list>` | `portfolios:read, wealth:read, strategy:read, profile:read` |
+| `--scopes <list>` | `portfolios:read, wealth:read, strategy:read, profile:read, analyses:read` |
 | `--api-url <url>` | `https://finpilot.agustinlzn.com` |
 | `--no-open` | Print the URL instead of launching a browser — useful over SSH |
 | `--no-install` | Log in without touching `.mcp.json` |
 
 Available scopes are `portfolios:read`, `wealth:read`, `market:read`,
-`strategy:read` and `profile:read`. Narrow them if you want:
+`strategy:read`, `profile:read` and `analyses:read`. Narrow them if you want:
 
 ```bash
 npx @agustinlzn/finpilot-mcp login --scopes portfolios:read,market:read
@@ -65,7 +66,8 @@ npx @agustinlzn/finpilot-mcp login --scopes portfolios:read,market:read
 no flag that grants write access. Anything that can modify your data has to be a
 token you create by hand in the app, deliberately. That is the containment for
 the attack this kind of flow is exposed to: if someone tricks you into approving
-their code, they get a view of your holdings, not the ability to rewrite them.
+their code, they get a view of your holdings and saved analyses, not the ability to rewrite
+them.
 
 **Only approve a code you just generated yourself.** The browser shows the code
 and the exact permissions being granted — check the code matches your terminal.
